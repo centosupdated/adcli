@@ -1,6 +1,6 @@
 Name:		adcli
 Version:	0.7.5
-Release:	1%{?dist}
+Release:	4%{?dist}
 Summary:	Active Directory enrollment
 License:	LGPLv2+
 URL:		http://cgit.freedesktop.org/realmd/adcli
@@ -48,9 +48,19 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %files
 %{_sbindir}/adcli
 %doc AUTHORS COPYING ChangeLog NEWS README
-%doc %{_datadir}
+%doc %{_datadir}/doc/adcli
+%doc %{_mandir}/*/*
 
 %changelog
+* Thu Jan 30 2014 Stef Walter <stefw@redhat.com> - 0.7.5-4
+- Fix incorrect ownership of manual page directory [#1057563]
+
+* Tue Jan 28 2014 Daniel Mach <dmach@redhat.com> - 0.7.5-3
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.7.5-2
+- Mass rebuild 2013-12-27
+
 * Fri Sep 13 2013 Stef Walter <stefw@redhat.com> - 0.7.5-1
 - Update to upstream point release 0.7.5
 - Workaround for discovery via IPv6 address [#1004442]
