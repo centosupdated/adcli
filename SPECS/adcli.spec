@@ -1,10 +1,17 @@
 Name:		adcli
-Version:	0.7.5
-Release:	4%{?dist}
+Version:	0.8.1
+Release:	3%{?dist}
 Summary:	Active Directory enrollment
 License:	LGPLv2+
 URL:		http://cgit.freedesktop.org/realmd/adcli
 Source0:	http://www.freedesktop.org/software/realmd/releases/adcli-%{version}.tar.gz
+Patch1:		0001-library-Fix-check-for-EAGAIN-or-EINTR.patch
+Patch2:		0002-Patch-to-adcli.xml-to-fix-documentation-error.patch
+Patch3:		0003-Remove-n-or-r-n-from-stdin-password.patch
+Patch4:		0001-delete-use-keytab-data-to-determine-realm-and-NetBIO.patch
+Patch5:         0001-Remove-upper-case-only-check-when-looking-for-the-Ne.patch
+Patch6:         0002-Use-strdup-if-offset-are-used.patch
+
 
 BuildRequires:	intltool pkgconfig
 BuildRequires:	gettext-devel
@@ -27,6 +34,12 @@ standard LDAP and Kerberos calls.
 
 %prep
 %setup -q
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
 
 %build
 %configure --disable-static --disable-silent-rules
@@ -52,6 +65,22 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %doc %{_mandir}/*/*
 
 %changelog
+* Wed Aug 24 2016 Sumit Bose <sbose@redhat.com> - 0.8.1-3
+- fix crash when name is specified on the command line and detect names with
+  lower case characters [#1359773]
+
+* Mon Jul 25 2016 Sumit Bose <sbose@redhat.com> - 0.8.1-2
+- delete: use keytab data to determine realm and NetBIOS name [#1359773]
+* Thu May 19 2016 Sumit Bose <sbose@redhat.com> - 0.8.1-1
+- Update to upstream release 0.8.1
+- Rebase adcli in RHEL-7.3 to version 0.8.0 [#1292530]
+- Support Host Keytab renewal [#1288485]
+- realmd not joining AD so ssh gssapi-with-mic works [#1061371]
+- technically wrong length checks in binary parsers  [#1027905]
+- avoid alloca in _adcli_ldap_have_in_mod [#1027889]
+- [RFE] adcli --stdin-password should be able to strip newline character from
+  the input [#1134330]
+
 * Thu Jan 30 2014 Stef Walter <stefw@redhat.com> - 0.7.5-4
 - Fix incorrect ownership of manual page directory [#1057563]
 

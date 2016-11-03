@@ -1,0 +1,31 @@
+From 0b24b7ece288641f1d5d6844d1a42ff30b16511a Mon Sep 17 00:00:00 2001
+From: Sumit Bose <sbose@redhat.com>
+Date: Wed, 24 Aug 2016 16:19:36 +0200
+Subject: [PATCH 2/2] Use strdup() if offset are used
+
+Strings with an offset to the original starting point must be copied
+because otherwise they cannot be properly freed later.
+---
+ library/adenroll.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/library/adenroll.c b/library/adenroll.c
+index d1020e9..05885d0 100644
+--- a/library/adenroll.c
++++ b/library/adenroll.c
+@@ -1318,9 +1318,9 @@ load_keytab_entry (krb5_context k5,
+ 
+ 		} else if (!enroll->host_fqdn && _adcli_str_has_prefix (name, "host/") && strchr (name, '.')) {
+ 			/* Skip host/ prefix */
+-			enroll->host_fqdn = name + 5;
+-			_adcli_info ("Found host qualified name in keytab: %s", name);
+-			name = NULL;
++			enroll->host_fqdn = strdup (name + 5);
++			return_val_if_fail (enroll->host_fqdn != NULL, FALSE);
++			_adcli_info ("Found host qualified name in keytab: %s", enroll->host_fqdn);
+ 		}
+ 	}
+ 
+-- 
+2.7.4
+
