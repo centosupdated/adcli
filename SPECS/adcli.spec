@@ -1,6 +1,6 @@
 Name:		adcli
 Version:	0.8.1
-Release:	3%{?dist}
+Release:	4%{?dist}
 Summary:	Active Directory enrollment
 License:	LGPLv2+
 URL:		http://cgit.freedesktop.org/realmd/adcli
@@ -11,6 +11,11 @@ Patch3:		0003-Remove-n-or-r-n-from-stdin-password.patch
 Patch4:		0001-delete-use-keytab-data-to-determine-realm-and-NetBIO.patch
 Patch5:         0001-Remove-upper-case-only-check-when-looking-for-the-Ne.patch
 Patch6:         0002-Use-strdup-if-offset-are-used.patch
+Patch7:         0001-correct-spelling-of-adcli_tool_computer_delete-descr.patch
+Patch8:         0001-doc-Update-the-documentation-about-the-default-kerbe.patch
+Patch9:         0002-doc-explain-that-all-credential-cache-types-are-supp.patch
+Patch10:        0003-library-add-adcli_conn_is_writeable.patch
+Patch11:        0004-Handle-kvno-increment-for-RODCs.patch
 
 
 BuildRequires:	intltool pkgconfig
@@ -40,6 +45,11 @@ standard LDAP and Kerberos calls.
 %patch4 -p1
 %patch5 -p1
 %patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
 
 %build
 %configure --disable-static --disable-silent-rules
@@ -65,6 +75,11 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %doc %{_mandir}/*/*
 
 %changelog
+* Thu Nov 02 2017 Sumit Bose <sbose@redhat.com> - 0.8.1-4
+- adcli doesn't update kvno while joining system to AD domain (RODC) [#1471021]
+- adcli_tool_computer_delete description spelling [#1450179]
+- adcli man page should not only mention FILE type credential caches [#1423871]
+
 * Wed Aug 24 2016 Sumit Bose <sbose@redhat.com> - 0.8.1-3
 - fix crash when name is specified on the command line and detect names with
   lower case characters [#1359773]
