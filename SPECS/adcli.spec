@@ -1,6 +1,6 @@
 Name:		adcli
 Version:	0.8.1
-Release:	4%{?dist}
+Release:	6%{?dist}
 Summary:	Active Directory enrollment
 License:	LGPLv2+
 URL:		http://cgit.freedesktop.org/realmd/adcli
@@ -17,8 +17,37 @@ Patch9:         0002-doc-explain-that-all-credential-cache-types-are-supp.patch
 Patch10:        0003-library-add-adcli_conn_is_writeable.patch
 Patch11:        0004-Handle-kvno-increment-for-RODCs.patch
 
+Patch12:        0001-Fix-memory-leak-in-test_check_nt_time_string_lifetim.patch
+Patch13:        0002-library-add-_adcli_bin_sid_to_str.patch
+Patch14:        0003-library-add-_adcli_call_external_program.patch
+Patch15:        0004-library-add-_adcli_ldap_parse_sid.patch
+Patch16:        0005-library-add-lookup_domain_sid.patch
+Patch17:        0006-library-add-adcli_conn_get_domain_sid.patch
+Patch18:        0007-tools-add-option-add-samba-data.patch
+Patch19:        0008-tools-store-Samba-data-if-requested.patch
+Patch20:        0009-make-Samba-data-tool-configurable.patch
+
+Patch21:        0001-Add-trusted-for-delegation-option.patch
+Patch22:        0002-Only-update-attributes-given-on-the-command-line.patch
+Patch23:        0003-update-allow-to-add-service-names.patch
+Patch24:        0004-Calculate-enctypes-in-a-separate-function.patch
+Patch25:        0005-join-add-all-attributes-while-creating-computer-obje.patch
+Patch26:        0006-util-add-_adcli_strv_remove_unsorted.patch
+Patch27:        0007-Add-add-service-principal-and-remove-service-princip.patch
+Patch28:        0001-adcli_conn_is_writeable-do-not-crash-id-domain_disco.patch
+
+# Additional fixes for rhbz#1593240
+Patch29:        0001-fix-typo-in-flag-value.patch
+Patch30:        0002-_adcli_call_external_program-silence-noisy-debug-mes.patch
+
+# rhbz#1608212
+Patch31:        0003-Do-not-add-service-principals-twice.patch
+
+# Additional fixed for rhbz#1547014
+Patch32:        0004-Do-not-depend-on-default_realm-in-krb5.conf.patch
 
 BuildRequires:	intltool pkgconfig
+BuildRequires:	libtool
 BuildRequires:	gettext-devel
 BuildRequires:	krb5-devel
 BuildRequires:	openldap-devel
@@ -50,8 +79,30 @@ standard LDAP and Kerberos calls.
 %patch9 -p1
 %patch10 -p1
 %patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
+%patch19 -p1
+%patch20 -p1
+%patch21 -p1
+%patch22 -p1
+%patch23 -p1
+%patch24 -p1
+%patch25 -p1
+%patch26 -p1
+%patch27 -p1
+%patch28 -p1
+%patch29 -p1
+%patch30 -p1
+%patch31 -p1
+%patch32 -p1
 
 %build
+autoreconf --force --install --verbose
 %configure --disable-static --disable-silent-rules
 make %{?_smp_mflags}
 
@@ -75,6 +126,18 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %doc %{_mandir}/*/*
 
 %changelog
+* Tue Aug 14 2018 Sumit Bose <sbose@redhat.com> - 0.8.1-6
+- Couldn't set service principals on computer account [#1608212]
+- additional fix #1547014 and #1593240
+
+* Tue Jun 19 2018 Sumit Bose <sbose@redhat.com> - 0.8.1-5
+- enable "Trust this computer for delegation to any service (Kerberos only)" [#1538730]
+- realm join fails with Insufficient permissions [#1542354]
+- adcli update option cannot add principals for computer object [#1545568]
+- adcli refuses to add service principals [#1547013]
+- [RFE] Support adding SPN of a different host [#1547014]
+- adcli segfaults during AD join RHEL 7.5 [#1575554]
+
 * Thu Nov 02 2017 Sumit Bose <sbose@redhat.com> - 0.8.1-4
 - adcli doesn't update kvno while joining system to AD domain (RODC) [#1471021]
 - adcli_tool_computer_delete description spelling [#1450179]
