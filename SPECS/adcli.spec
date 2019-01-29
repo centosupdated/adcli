@@ -1,6 +1,6 @@
 Name:		adcli
 Version:	0.8.1
-Release:	6%{?dist}
+Release:	6%{?dist}.1
 Summary:	Active Directory enrollment
 License:	LGPLv2+
 URL:		http://cgit.freedesktop.org/realmd/adcli
@@ -45,6 +45,10 @@ Patch31:        0003-Do-not-add-service-principals-twice.patch
 
 # Additional fixed for rhbz#1547014
 Patch32:        0004-Do-not-depend-on-default_realm-in-krb5.conf.patch
+
+# rhbz#1666775
+Patch33:        0001-adutil-add-_adcli_strv_add_unique.patch
+Patch34:        0002-adenroll-use-_adcli_strv_add_unique-for-service-prin.patch
 
 BuildRequires:	intltool pkgconfig
 BuildRequires:	libtool
@@ -100,6 +104,8 @@ standard LDAP and Kerberos calls.
 %patch30 -p1
 %patch31 -p1
 %patch32 -p1
+%patch33 -p1
+%patch34 -p1
 
 %build
 autoreconf --force --install --verbose
@@ -126,6 +132,9 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %doc %{_mandir}/*/*
 
 %changelog
+* Wed Jan 16 2019 Sumit Bose <sbose@redhat.com> - 0.8.1-6.1
+- join failed if hostname is not FQDN [#1666775]
+
 * Tue Aug 14 2018 Sumit Bose <sbose@redhat.com> - 0.8.1-6
 - Couldn't set service principals on computer account [#1608212]
 - additional fix #1547014 and #1593240
