@@ -1,14 +1,14 @@
-Name:		adcli
-Version:	0.8.1
-Release:	6%{?dist}.1
-Summary:	Active Directory enrollment
-License:	LGPLv2+
-URL:		http://cgit.freedesktop.org/realmd/adcli
-Source0:	http://www.freedesktop.org/software/realmd/releases/adcli-%{version}.tar.gz
-Patch1:		0001-library-Fix-check-for-EAGAIN-or-EINTR.patch
-Patch2:		0002-Patch-to-adcli.xml-to-fix-documentation-error.patch
-Patch3:		0003-Remove-n-or-r-n-from-stdin-password.patch
-Patch4:		0001-delete-use-keytab-data-to-determine-realm-and-NetBIO.patch
+Name:           adcli
+Version:        0.8.1
+Release:        9%{?dist}
+Summary:        Active Directory enrollment
+License:        LGPLv2+
+URL:            http://cgit.freedesktop.org/realmd/adcli
+Source0:        http://www.freedesktop.org/software/realmd/releases/adcli-%{version}.tar.gz
+Patch1:         0001-library-Fix-check-for-EAGAIN-or-EINTR.patch
+Patch2:         0002-Patch-to-adcli.xml-to-fix-documentation-error.patch
+Patch3:         0003-Remove-n-or-r-n-from-stdin-password.patch
+Patch4:         0001-delete-use-keytab-data-to-determine-realm-and-NetBIO.patch
 Patch5:         0001-Remove-upper-case-only-check-when-looking-for-the-Ne.patch
 Patch6:         0002-Use-strdup-if-offset-are-used.patch
 Patch7:         0001-correct-spelling-of-adcli_tool_computer_delete-descr.patch
@@ -46,23 +46,63 @@ Patch31:        0003-Do-not-add-service-principals-twice.patch
 # Additional fixed for rhbz#1547014
 Patch32:        0004-Do-not-depend-on-default_realm-in-krb5.conf.patch
 
-# rhbz#1666775
+# rhbz#1649868
 Patch33:        0001-adutil-add-_adcli_strv_add_unique.patch
 Patch34:        0002-adenroll-use-_adcli_strv_add_unique-for-service-prin.patch
 
-BuildRequires:	intltool pkgconfig
-BuildRequires:	libtool
-BuildRequires:	gettext-devel
-BuildRequires:	krb5-devel
-BuildRequires:	openldap-devel
-BuildRequires:	libxslt
-BuildRequires:	xmlto
+# Patch35 is replaced by Patch49 - Patch55
 
-Requires:	cyrus-sasl-gssapi
+# rhbz#1642546 - adcli exports kerberos ticket with old kvno
+Patch36:        0001-Increment-kvno-after-password-change-with-user-creds.patch
+
+# rhbz#1595911 - [RFE] Have `adcli join` work without FQDN in `hostname` output
+#                with some additional man page fixes from rhbz#1440533
+Patch37:        0001-doc-fix-typos-in-the-adcli-man-page.patch
+Patch38:        0001-library-use-getaddrinfo-with-AI_CANONNAME-to-find-a-.patch
+
+# rhbz#1644311 - Improve handling of service principals
+Patch39:        0001-join-always-add-service-principals.patch
+Patch40:        0002-library-return-error-if-no-matching-key-was-found.patch
+
+# rhbz#1337489 - [RFE] adcli command with --unix-* options doesn't update
+#                values in UnixAttributes Tab for user
+Patch41:        0001-create-user-add-nis-domain-option.patch
+Patch42:        0002-create-user-try-to-find-NIS-domain-if-needed.patch
+
+# rhbz#1630187 - [RFE] adcli join should preserve SPN added by adcli preset-computer
+Patch43:        0001-ensure_keytab_principals-do-not-leak-memory-when-cal.patch
+Patch44:        0002-library-make-_adcli_strv_has_ex-public.patch
+Patch45:        0003-library-_adcli_krb5_build_principal-allow-principals.patch
+Patch46:        0004-library-make-sure-server-side-SPNs-are-preserved.patch
+
+# rhbz#1622583 - [RFE] Need an option for adcli command which will show domain join status.
+Patch47:        0001-Implement-adcli-testjoin.patch
+
+# rhbz#1630187 - [RFE] adcli join should preserve SPN added by adcli preset-computer - additional patch
+Patch48:        0001-library-add-missing-strdup.patch
+
+# rhbz#1588596 - many adcli-krb5-????? directories are created /tmp
+Patch49:        0001-tools-remove-errx-from-computer-commands.patch
+Patch50:        0002-tools-remove-errx-from-user-and-group-commands.patch
+Patch51:        0003-tools-remove-errx-from-info-commands.patch
+Patch52:        0004-tools-remove-errx-from-adcli_read_password_func.patch
+Patch53:        0005-tools-remove-errx-from-setup_krb5_conf_directory.patch
+Patch54:        0006-tools-entry-remove-errx-from-parse_option.patch
+Patch55:        0007-tools-computer-remove-errx-from-parse_option.patch
+
+BuildRequires:  intltool pkgconfig
+BuildRequires:  libtool
+BuildRequires:  gettext-devel
+BuildRequires:  krb5-devel
+BuildRequires:  openldap-devel
+BuildRequires:  libxslt
+BuildRequires:  xmlto
+
+Requires:       cyrus-sasl-gssapi
 
 # adcli no longer has a library of development files
 # the adcli tool itself is to be used by callers
-Obsoletes:	adcli-devel < 0.5
+Obsoletes:      adcli-devel < 0.5
 
 %description
 adcli is a library and tool for joining an Active Directory domain using
@@ -71,41 +111,7 @@ standard LDAP and Kerberos calls.
 %define _hardened_build 1
 
 %prep
-%setup -q
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
-%patch10 -p1
-%patch11 -p1
-%patch12 -p1
-%patch13 -p1
-%patch14 -p1
-%patch15 -p1
-%patch16 -p1
-%patch17 -p1
-%patch18 -p1
-%patch19 -p1
-%patch20 -p1
-%patch21 -p1
-%patch22 -p1
-%patch23 -p1
-%patch24 -p1
-%patch25 -p1
-%patch26 -p1
-%patch27 -p1
-%patch28 -p1
-%patch29 -p1
-%patch30 -p1
-%patch31 -p1
-%patch32 -p1
-%patch33 -p1
-%patch34 -p1
+%autosetup -p1
 
 %build
 autoreconf --force --install --verbose
@@ -132,8 +138,27 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %doc %{_mandir}/*/*
 
 %changelog
-* Wed Jan 16 2019 Sumit Bose <sbose@redhat.com> - 0.8.1-6.1
-- join failed if hostname is not FQDN [#1666775]
+* Thu May 02 2019 Sumit Bose <sbose@redhat.com> - 0.8.1-9
+- Fixes for RHEL-7.7 updates
+- additional patch for [RFE] adcli join should preserve SPN added by adcli
+  preset-computer [#1630187]
+- new patches for many adcli-krb5-????? directories are created /tmp [#1588596]
+
+* Fri Mar 22 2019 Sumit Bose <sbose@redhat.com> - 0.8.1-8
+- Various updates for RHEL-7.7
+- many adcli-krb5-????? directories are created /tmp [#1588596]
+- adcli exports kerberos ticket with old kvno [#1642546]
+- [RFE] Have `adcli join` work without FQDN in `hostname` output [#1595911]
+- Improve handling of service principals [#1644311]
+- [RFE] adcli command with --unix-* options doesn't update
+  values in UnixAttributes Tab for user [#1337489]
+- [RFE] adcli join should preserve SPN added by adcli preset-computer [#1630187]
+- [RFE] Need an option for adcli command which will show domain join status. [#1622583]
+
+* Wed Jan 16 2019 Sumit Bose <sbose@redhat.com> - 0.8.1-7
+- use autosetup macro to simplify patch handling
+- fixed rpmlint warnings in the spec file
+- join failed if hostname is not FQDN [#1649868]
 
 * Tue Aug 14 2018 Sumit Bose <sbose@redhat.com> - 0.8.1-6
 - Couldn't set service principals on computer account [#1608212]
