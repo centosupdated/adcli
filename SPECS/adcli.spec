@@ -1,6 +1,6 @@
 Name:           adcli
 Version:        0.8.1
-Release:        9%{?dist}
+Release:        13%{?dist}
 Summary:        Active Directory enrollment
 License:        LGPLv2+
 URL:            http://cgit.freedesktop.org/realmd/adcli
@@ -90,6 +90,29 @@ Patch53:        0005-tools-remove-errx-from-setup_krb5_conf_directory.patch
 Patch54:        0006-tools-entry-remove-errx-from-parse_option.patch
 Patch55:        0007-tools-computer-remove-errx-from-parse_option.patch
 
+# rhbz#1665162 - adcli is failing with "Couldn't add keytab entries: FILE:/etc/krb5.keytab: Cannot allocate memory" (edit)
+Patch56:        0001-Fix-for-issues-found-by-Coverity.patch
+Patch57:        0001-adenroll-make-sure-only-allowed-enctypes-are-used-in.patch
+Patch58:        0002-adconn-add-adcli_conn_set_krb5_context.patch
+Patch59:        0003-adenroll-add-adcli_enroll_get_permitted_keytab_encty.patch
+Patch60:        0004-adenroll-use-only-enctypes-permitted-by-Kerberos-con.patch
+
+# Coverity fix related to fixes for rhbz#1665162
+Patch61:        0001-Fix-for-issue-found-by-Coverity.patch
+
+# rhbz#1683745 - Issue is that with arcfour-hmac as first encryption type
+Patch62:        0001-Do-not-use-arcfour-hmac-md5-when-discovering-the-sal.patch
+
+# rhbz#1738573 - adcli update --add-samba-data does not work as expected
+Patch63:        0001-doc-explain-how-to-force-password-reset.patch
+
+# rhbz#1685138 - adcli info should send netlogin pings to all domain controllers, not only a subset
+Patch64:        0001-Make-adcli-info-DC-location-mechanism-more-compliant.patch
+
+# rhbz#1786776 - adcli should be able to Force LDAPS over 636 with AD Access Provider w.r.t sssd (RHEL7)
+Patch65:         0001-Use-GSS-SPNEGO-if-available.patch
+Patch66:         0002-add-option-use-ldaps.patch
+
 BuildRequires:  intltool pkgconfig
 BuildRequires:  libtool
 BuildRequires:  gettext-devel
@@ -138,6 +161,21 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %doc %{_mandir}/*/*
 
 %changelog
+* Tue Jan 14 2020 Sumit Bose <sbose@redhat.com> - 0.8.1-13
+- adcli should be able to Force LDAPS over 636 with AD Access Provider w.r.t sssd [#1786776]
+
+* Wed Sep 04 2019 Sumit Bose <sbose@redhat.com> - 0.8.1-12
+- adcli info should send netlogin pings to all domain controllers, not only a subset [#1685138]
+
+* Tue Aug 27 2019 Sumit Bose <sbose@redhat.com> - 0.8.1-11
+- Fixes and improvements for RHEL-7.8
+- Issue is that with arcfour-hmac as first encryption type in the config ... [#1683745]
+- adcli update --add-samba-data does not work as expected [#1738573]
+
+* Mon Aug 12 2019 Sumit Bose <sbose@redhat.com> - 0.8.1-10
+- adcli is failing with "Couldn't add keytab entries: FILE:/etc/krb5.keytab:
+  Cannot allocate memory" [1665162]
+
 * Thu May 02 2019 Sumit Bose <sbose@redhat.com> - 0.8.1-9
 - Fixes for RHEL-7.7 updates
 - additional patch for [RFE] adcli join should preserve SPN added by adcli
