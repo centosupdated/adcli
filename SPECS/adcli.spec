@@ -1,6 +1,6 @@
 Name:           adcli
 Version:        0.8.1
-Release:        12%{?dist}
+Release:        14%{?dist}
 Summary:        Active Directory enrollment
 License:        LGPLv2+
 URL:            http://cgit.freedesktop.org/realmd/adcli
@@ -109,6 +109,16 @@ Patch63:        0001-doc-explain-how-to-force-password-reset.patch
 # rhbz#1685138 - adcli info should send netlogin pings to all domain controllers, not only a subset
 Patch64:        0001-Make-adcli-info-DC-location-mechanism-more-compliant.patch
 
+# rhbz#1786776 - adcli should be able to Force LDAPS over 636 with AD Access Provider w.r.t sssd (RHEL7)
+Patch65:         0001-Use-GSS-SPNEGO-if-available.patch
+Patch66:         0002-add-option-use-ldaps.patch
+
+#rhbz#1774622 - Update' adcli update --add-samba-data ' info under correct section in man adcli
+Patch67:         0001-man-move-note-to-the-right-section.patch
+
+# rhbz#1802258 - [abrt] [faf] adcli: raise(): /usr/sbin/adcli killed by 6
+Patch68:         0001-discovery-fix.patch
+
 BuildRequires:  intltool pkgconfig
 BuildRequires:  libtool
 BuildRequires:  gettext-devel
@@ -157,6 +167,14 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %doc %{_mandir}/*/*
 
 %changelog
+* Sun Apr 19 2020 Sumit Bose <sbose@redhat.com> - 0.8.1-14
+- Fixes for RHEL-7.9
+- Update' adcli update --add-samba-data ' info under correct section in man adcli [#1774622]
+- [abrt] [faf] adcli: raise(): /usr/sbin/adcli killed by 6 [#1802258]
+
+* Tue Jan 14 2020 Sumit Bose <sbose@redhat.com> - 0.8.1-13
+- adcli should be able to Force LDAPS over 636 with AD Access Provider w.r.t sssd [#1786776]
+
 * Wed Sep 04 2019 Sumit Bose <sbose@redhat.com> - 0.8.1-12
 - adcli info should send netlogin pings to all domain controllers, not only a subset [#1685138]
 
