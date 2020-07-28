@@ -1,6 +1,6 @@
 Name:		adcli
 Version:	0.8.2
-Release:	4%{?dist}
+Release:	6%{?dist}
 Summary:	Active Directory enrollment
 License:	LGPLv2+
 URL:		http://cgit.freedesktop.org/realmd/adcli
@@ -104,6 +104,26 @@ Patch58:	0001-Fix-for-issue-found-by-Coverity.patch
 Patch59:	0001-tools-add-show-computer-command.patch
 Patch60:	0002-add-description-option-to-join-and-update.patch
 
+Patch61:	0001-Use-GSS-SPNEGO-if-available.patch
+Patch62:	0002-add-option-use-ldaps.patch
+
+# rhbz#1806260 - [abrt] [faf] adcli: raise(): /usr/sbin/adcli killed by 6
+Patch63:	0001-Make-adcli-info-DC-location-mechanism-more-compliant.patch
+Patch64:	0001-discovery-fix.patch
+
+# rhbz#1846882 - No longer able to delete computer from AD using adcli
+Patch65:	0001-delete-do-not-exit-if-keytab-cannot-be-read.patch
+
+# rhbz#1846878 - adcli: presetting $computer in $domain domain failed: Cannot
+#               set computer password: Authentication error
+Patch66:	0001-tools-disable-SSSD-s-locator-plugin.patch
+
+# rhbz#1791611 - Typo in adcli update --help option
+Patch67:	0001-tools-fix-typo-in-show-password-help-output.patch
+
+# rhbz#1791545 - Manpage and help does not explain the use of "-C" option
+Patch68:	0001-man-explain-optional-parameter-of-login-ccache-bette.patch
+
 BuildRequires:	gcc
 BuildRequires:	intltool pkgconfig
 BuildRequires:	libtool
@@ -164,6 +184,18 @@ documentation.
 %doc %{_datadir}/doc/adcli/*
 
 %changelog
+* Mon Jun 15 2020 Sumit Bose <sbose@redhat.com> - 0.8.2-6
+- [abrt] [faf] adcli: raise(): /usr/sbin/adcli killed by 6 [#1806260]
+- No longer able to delete computer from AD using adcli [#1846882]
+- adcli: presetting $computer in $domain domain failed: Cannot set computer
+  password: Authentication error [#1846878]
+- Typo in adcli update --help option [#1791611]
+- Manpage and help does not explain the use of "-C" option [#1791545]
+
+* Wed Jan 29 2020 Sumit Bose <sbose@redhat.com> - 0.8.2-5
+- adcli should be able to Force LDAPS over 636 with AD Access Provider w.r.t
+  sssd [#1762420]
+
 * Thu Nov 28 2019 Sumit Bose <sbose@redhat.com> - 0.8.2-4
 - adcli update --add-samba-data does not work as expected [#1745931]
 - Issue is that with arcfour-hmac as first encryption type [#1745932]
