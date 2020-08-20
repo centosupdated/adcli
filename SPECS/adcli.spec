@@ -1,6 +1,6 @@
 Name:		adcli
 Version:	0.8.2
-Release:	6%{?dist}
+Release:	7%{?dist}
 Summary:	Active Directory enrollment
 License:	LGPLv2+
 URL:		http://cgit.freedesktop.org/realmd/adcli
@@ -123,6 +123,7 @@ Patch67:	0001-tools-fix-typo-in-show-password-help-output.patch
 
 # rhbz#1791545 - Manpage and help does not explain the use of "-C" option
 Patch68:	0001-man-explain-optional-parameter-of-login-ccache-bette.patch
+Patch69:	0001-man-make-handling-of-optional-credential-cache-more-.patch
 
 BuildRequires:	gcc
 BuildRequires:	intltool pkgconfig
@@ -184,6 +185,9 @@ documentation.
 %doc %{_datadir}/doc/adcli/*
 
 %changelog
+* Thu Aug 13 2020 Sumit Bose <sbose@redhat.com> - 0.8.2-7
+- Improve "-C" option description in man page even more [#1791545]
+
 * Mon Jun 15 2020 Sumit Bose <sbose@redhat.com> - 0.8.2-6
 - [abrt] [faf] adcli: raise(): /usr/sbin/adcli killed by 6 [#1806260]
 - No longer able to delete computer from AD using adcli [#1846882]
