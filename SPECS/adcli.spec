@@ -1,6 +1,6 @@
 Name:           adcli
 Version:        0.8.1
-Release:        13%{?dist}
+Release:        15%{?dist}
 Summary:        Active Directory enrollment
 License:        LGPLv2+
 URL:            http://cgit.freedesktop.org/realmd/adcli
@@ -113,6 +113,18 @@ Patch64:        0001-Make-adcli-info-DC-location-mechanism-more-compliant.patch
 Patch65:         0001-Use-GSS-SPNEGO-if-available.patch
 Patch66:         0002-add-option-use-ldaps.patch
 
+#rhbz#1774622 - Update' adcli update --add-samba-data ' info under correct section in man adcli
+Patch67:         0001-man-move-note-to-the-right-section.patch
+
+# rhbz#1802258 - [abrt] [faf] adcli: raise(): /usr/sbin/adcli killed by 6
+Patch68:         0001-discovery-fix.patch
+
+# rhbz#1840752 - No longer able to delete computer from AD using adcli
+Patch69:         0001-delete-do-not-exit-if-keytab-cannot-be-read.patch
+
+# rhbz#1762633 - adcli: presetting $computer in $domain domain failed: Cannot set computer password: Authentication error
+Patch70:         0001-tools-disable-SSSD-s-locator-plugin.patch
+
 BuildRequires:  intltool pkgconfig
 BuildRequires:  libtool
 BuildRequires:  gettext-devel
@@ -161,6 +173,17 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %doc %{_mandir}/*/*
 
 %changelog
+* Mon Jun 08 2020 Sumit Bose <sbose@redhat.com> - 0.8.1-15
+- More fixes for RHEL-7.9
+- No longer able to delete computer from AD using adcli [#1840752]
+- adcli: presetting $computer in $domain domain failed: Cannot set computer
+  password: Authentication error [#1762633]
+
+* Sun Apr 19 2020 Sumit Bose <sbose@redhat.com> - 0.8.1-14
+- Fixes for RHEL-7.9
+- Update' adcli update --add-samba-data ' info under correct section in man adcli [#1774622]
+- [abrt] [faf] adcli: raise(): /usr/sbin/adcli killed by 6 [#1802258]
+
 * Tue Jan 14 2020 Sumit Bose <sbose@redhat.com> - 0.8.1-13
 - adcli should be able to Force LDAPS over 636 with AD Access Provider w.r.t sssd [#1786776]
 
