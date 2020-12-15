@@ -1,6 +1,6 @@
 Name:           adcli
 Version:        0.8.1
-Release:        15%{?dist}
+Release:        16%{?dist}.1
 Summary:        Active Directory enrollment
 License:        LGPLv2+
 URL:            http://cgit.freedesktop.org/realmd/adcli
@@ -125,6 +125,10 @@ Patch69:         0001-delete-do-not-exit-if-keytab-cannot-be-read.patch
 # rhbz#1762633 - adcli: presetting $computer in $domain domain failed: Cannot set computer password: Authentication error
 Patch70:         0001-tools-disable-SSSD-s-locator-plugin.patch
 
+# rhbz#1871436 - adcli: couldn't connect to KEYRING:persistent:0:krb_ccache_jgrrBI8
+Patch71:         0001-man-explain-optional-parameter-of-login-ccache-bette.patch
+Patch72:         0002-man-make-handling-of-optional-credential-cache-more-.patch
+
 BuildRequires:  intltool pkgconfig
 BuildRequires:  libtool
 BuildRequires:  gettext-devel
@@ -173,6 +177,12 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %doc %{_mandir}/*/*
 
 %changelog
+* Mon Nov 23 2020 Sumit Bose <sbose@redhat.com> - 0.8.1-16.1
+- add missing patch for [#1871436]
+
+* Mon Nov 23 2020 Sumit Bose <sbose@redhat.com> - 0.8.1-16
+- adcli: couldn't connect to KEYRING:persistent:0:krb_ccache_jgrrBI8 [#1871436]
+
 * Mon Jun 08 2020 Sumit Bose <sbose@redhat.com> - 0.8.1-15
 - More fixes for RHEL-7.9
 - No longer able to delete computer from AD using adcli [#1840752]
