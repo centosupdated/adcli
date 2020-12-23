@@ -1,6 +1,6 @@
 Name:		adcli
 Version:	0.8.2
-Release:	8%{?dist}
+Release:	9%{?dist}
 Summary:	Active Directory enrollment
 License:	LGPLv2+
 URL:		http://cgit.freedesktop.org/realmd/adcli
@@ -147,6 +147,9 @@ Patch78:	0005-enroll-make-adcli_enroll_add_keytab_for_service_acco.patch
 Patch79:	0006-enroll-allow-fqdn-for-locate_computer_account.patch
 Patch80:	0007-service-account-add-random-suffix-to-account-name.patch
 
+# rhbz#1906303 - Typo in CREATE A SERVICE ACCOUNT section of man page of adcli
+Patch81:	0001-service-account-fix-typo-in-the-man-page-entry.patch
+
 BuildRequires:	gcc
 BuildRequires:	intltool pkgconfig
 BuildRequires:	libtool
@@ -207,6 +210,9 @@ documentation.
 %doc %{_datadir}/doc/adcli/*
 
 %changelog
+* Fri Dec 11 2020 Sumit Bose <sbose@redhat,com> - 0.8.2-9
+- Typo in CREATE A SERVICE ACCOUNT section of man page of adcli [#1906303]
+
 * Wed Nov 11 2020 Sumit Bose <sbose@redhat.com> - 0.8.2-8
 - Add --use-ldaps option to adcli update as well [#1883467]
 - Cannot join a pre-staged Computer Account on AD in Custom OU using Delegated
