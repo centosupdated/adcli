@@ -1,6 +1,6 @@
 Name:		adcli
 Version:	0.8.2
-Release:	7%{?dist}
+Release:	9%{?dist}
 Summary:	Active Directory enrollment
 License:	LGPLv2+
 URL:		http://cgit.freedesktop.org/realmd/adcli
@@ -115,7 +115,7 @@ Patch64:	0001-discovery-fix.patch
 Patch65:	0001-delete-do-not-exit-if-keytab-cannot-be-read.patch
 
 # rhbz#1846878 - adcli: presetting $computer in $domain domain failed: Cannot
-#               set computer password: Authentication error
+# set computer password: Authentication error
 Patch66:	0001-tools-disable-SSSD-s-locator-plugin.patch
 
 # rhbz#1791611 - Typo in adcli update --help option
@@ -124,6 +124,31 @@ Patch67:	0001-tools-fix-typo-in-show-password-help-output.patch
 # rhbz#1791545 - Manpage and help does not explain the use of "-C" option
 Patch68:	0001-man-explain-optional-parameter-of-login-ccache-bette.patch
 Patch69:	0001-man-make-handling-of-optional-credential-cache-more-.patch
+
+# rhbz#1883467 - Add --use-ldaps option to adcli update as well
+Patch70:	0001-tools-add-missing-use-ldaps-option-to-update-and-tes.patch
+
+# rhbz#1734764 - Cannot join a pre-staged Computer Account on AD in Custom OU
+# using Delegated user
+Patch71:	0001-join-update-set-dNSHostName-if-not-set.patch
+
+# rhbz#1852080 - missing documentation for required AD rights for adcli join
+# and net join
+Patch72:	0001-doc-add-missing-samba_data_tool_path.xml-.in-to-EXTR.patch
+Patch73:	0001-doc-explain-required-AD-permissions.patch
+
+# rhbz#1854112 - [RFE] Add new mode to just create an AD account to be able to
+# connect to LDAP
+Patch74:	0001-enroll-add-is_service-member.patch
+Patch75:	0002-computer-add-create-msa-sub-command.patch
+Patch76:	0003-enroll-use-computer-or-service-in-debug-messages.patch
+Patch77:	0004-enroll-more-filters-for-random-characters.patch
+Patch78:	0005-enroll-make-adcli_enroll_add_keytab_for_service_acco.patch
+Patch79:	0006-enroll-allow-fqdn-for-locate_computer_account.patch
+Patch80:	0007-service-account-add-random-suffix-to-account-name.patch
+
+# rhbz#1906303 - Typo in CREATE A SERVICE ACCOUNT section of man page of adcli
+Patch81:	0001-service-account-fix-typo-in-the-man-page-entry.patch
 
 BuildRequires:	gcc
 BuildRequires:	intltool pkgconfig
@@ -185,6 +210,18 @@ documentation.
 %doc %{_datadir}/doc/adcli/*
 
 %changelog
+* Fri Dec 11 2020 Sumit Bose <sbose@redhat,com> - 0.8.2-9
+- Typo in CREATE A SERVICE ACCOUNT section of man page of adcli [#1906303]
+
+* Wed Nov 11 2020 Sumit Bose <sbose@redhat.com> - 0.8.2-8
+- Add --use-ldaps option to adcli update as well [#1883467]
+- Cannot join a pre-staged Computer Account on AD in Custom OU using Delegated
+  user [#1734764]
+- missing documentation for required AD rights for adcli join and net
+  join [#1852080]
+- [RFE] Add new mode to just create an AD account to be able to connect to
+  LDAP [#1854112]
+
 * Thu Aug 13 2020 Sumit Bose <sbose@redhat.com> - 0.8.2-7
 - Improve "-C" option description in man page even more [#1791545]
 
