@@ -1,6 +1,6 @@
 Name:		adcli
 Version:	0.8.2
-Release:	9%{?dist}
+Release:	12%{?dist}
 Summary:	Active Directory enrollment
 License:	LGPLv2+
 URL:		http://cgit.freedesktop.org/realmd/adcli
@@ -150,6 +150,24 @@ Patch80:	0007-service-account-add-random-suffix-to-account-name.patch
 # rhbz#1906303 - Typo in CREATE A SERVICE ACCOUNT section of man page of adcli
 Patch81:	0001-service-account-fix-typo-in-the-man-page-entry.patch
 
+# rhbz#1889386 - [RFE] Adcli and Realm Error Code Optimization Request
+Patch82:	0001-build-add-with-vendor-error-message-configure-option.patch
+
+# rhbz#1769644 - [RFE] adcli should allow to modify DONT_EXPIRE_PASSWORD attribute
+Patch83:	0001-coverity-add-missing-NULL-checks.patch
+Patch84:	0002-Add-dont-expire-password-option.patch
+Patch85:	0001-Fix-for-dont-expire-password-option-and-join.patch
+
+# rhbz#1952828 - [RFE] Allow adcli to create AD user with password as well as
+# set or reset existing user password
+Patch86:	0001-library-move-UAC-flags-to-a-more-common-header-file.patch
+Patch87:	0002-adcli_entry-add-entry_attrs-with-userAccountControl-.patch
+Patch88:	0003-entry-add-passwd-user-sub-command.patch
+
+# rhbz#1690920 - [RFE] add option to populate "managed by" computer attribute
+Patch89:	0001-Add-setattr-option.patch
+Patch90:	0002-Add-delattr-option.patch
+
 BuildRequires:	gcc
 BuildRequires:	intltool pkgconfig
 BuildRequires:	libtool
@@ -176,7 +194,11 @@ standard LDAP and Kerberos calls.
 
 %build
 autoreconf --force --install --verbose
-%configure --disable-static --disable-silent-rules
+%configure --disable-static --disable-silent-rules \
+%if 0%{?rhel}
+    --with-vendor-error-message='Please check\n    https://red.ht/support_rhel_ad \nto get help for common issues.' \
+%endif
+    %{nil}
 make %{?_smp_mflags}
 
 %check
@@ -210,6 +232,18 @@ documentation.
 %doc %{_datadir}/doc/adcli/*
 
 %changelog
+* Mon Jun 14 2021 Sumit Bose <sbose@redhat.com> - 0.8.2-12
+- [RFE] Allow adcli to create AD user with password as well as set or reset
+  existing user password [#1952828]
+- [RFE] add option to populate "managed by" computer attribute [#1690920]
+
+* Thu Jun 03 2021 Sumit Bose <sbose@redhat.com> - 0.8.2-11
+- Add missing patch for [#1769644]
+
+* Thu Jun 03 2021 Sumit Bose <sbose@redhat.com> - 0.8.2-10
+- [RFE] Adcli and Realm Error Code Optimization Request [#1889386]
+- [RFE] adcli should allow to modify DONT_EXPIRE_PASSWORD attribute [#1769644]
+
 * Fri Dec 11 2020 Sumit Bose <sbose@redhat,com> - 0.8.2-9
 - Typo in CREATE A SERVICE ACCOUNT section of man page of adcli [#1906303]
 
